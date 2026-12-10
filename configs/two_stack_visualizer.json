@@ -1,0 +1,49 @@
+{
+    "viz_config": {
+        "frame_time": 1000
+    },
+    "global_source_config": {
+        "path": "/home/kabel/Programming/testing/bella_mu/trackinganalysis/CosmicMuons/data_bcid_corrected",
+        "corryvreckan_geometry_file": "/home/kabel/Programming/testing/visualizer/configs/two_stack_corry.geo",
+        "corryvreckan_main_file": "/home/kabel/Programming/testing/visualizer/configs/two_stack_corry.conf",
+        "corryvreckan_lib_folder": "/home/kabel/Programming/testing/koji_corryvreckan/corryvreckan/lib",
+        "auto": true,
+        "type": "SocketSubscriber",
+        "fps": 100,
+        "block_timeout": 0,
+        "event_handle_state": "TRACKS",
+        "max_events_per_block": 17,
+        "trigger_multiplier": 17,
+        "orientation_mode": "ZYX"
+    },
+    "sources": [
+        {
+            "name": "0x131b9",
+            "position": [0,0,14.478],
+            "angle": [0,0,0],
+            "rowcol": [384,400],
+            "size": [20, 19.2, 0.1],
+            "type": "SocketSubscriber",
+            "port": "49150"
+        },
+        {
+            "name": "0x131b4",
+            "position": [
+                0,
+                0,
+                0
+            ],
+            "angle": [
+                0,
+                0,
+                0
+            ],
+            "rowcol": [
+                384,
+                400
+            ],
+            "size": [20, 19.2, 0.1],
+            "port": "49151"
+        }
+    ]
+}
