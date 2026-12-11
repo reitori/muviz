@@ -110,7 +110,7 @@ namespace viz{
             size_t currPathIndex = 0;
 
             void calcFromCamPath(const CamPath& path, float normalized_time);
-            void calcProj() { data.projection = glm::perspective(glm::radians(data.zoom * 45.0f), ((float)data.screenSize.x * data.screenScale.x) / ((float)data.screenSize.y * data.screenScale.y), 0.5f, 500.0f);}
+            void calcProj() { data.projection = glm::perspective(glm::radians(data.zoom * 45.0f), ((float)data.screenSize.x * data.screenScale.x) / ((float)data.screenSize.y * data.screenScale.y), 0.5f, 5000.0f);}              
             void updateOrientation(bool useWorldUp = true);
     };
 }

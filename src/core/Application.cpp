@@ -53,7 +53,7 @@ namespace viz
         m_appWin->setEventCallback(std::bind(&Application::onEvent, this, std::placeholders::_1));
 
         Camera* cam = renderer->getCamera();
-        float radius = 250.0f;
+        float radius = 1500.0f;
 
         //PATH TYPE1
         // std::shared_ptr<Curve> semiCircle1 = std::make_shared<Arc>(
@@ -133,16 +133,25 @@ namespace viz
         // cam->globalTimeFunc = parametricBlend;
 
         //PATH TYPE3
+        glm::vec3 geomCenter(0.0f, -41.0f, 0.0f);    
+        float hRadius = radius * 0.342f;
+        float vOffset = radius * 0.940f;
+
+
         std::vector<glm::vec3> bsplinePoints = {
-            glm::vec3( radius, -390.535f,   0.0f),   // start (x = +r, z = 0)
-            glm::vec3( 0.0f,   -370.0f,     radius), // quarter turn
-            glm::vec3(-radius, -350.0f,     0.0f),   // half turn
-            glm::vec3( 0.0f,   -330.0f,    -radius), // three-quarter turn
-            glm::vec3( radius, -310.0f,     0.0f),   // full turn
-            glm::vec3( 0.0f,   -300.0f,     radius), // quarter into 2nd turn
-            glm::vec3(-radius, -295.0f,     0.0f),   // halfway through 2nd turn
-            glm::vec3( 0.0f,   -300.0f,    -radius), // 3/4 turn in 2nd
-            glm::vec3( radius, -308.679f,   0.0f)    // end at top, wrap around
+            glm::vec3(geomCenter.x + hRadius, geomCenter.y + vOffset, geomCenter.z),
+            glm::vec3(geomCenter.x,          geomCenter.y + vOffset, geomCenter.z + hRadius),
+            glm::vec3(geomCenter.x - hRadius, geomCenter.y + vOffset, geomCenter.z), 
+
+            glm::vec3(geomCenter.x,          geomCenter.y+vOffset, geomCenter.z - hRadius),
+
+            glm::vec3(geomCenter.x + hRadius, geomCenter.y + vOffset, geomCenter.z), 
+
+            glm::vec3(geomCenter.x,          geomCenter.y + vOffset, geomCenter.z + hRadius),
+            
+            glm::vec3(geomCenter.x - hRadius, geomCenter.y+vOffset, geomCenter.z), 
+            glm::vec3(geomCenter.x,          geomCenter.y+vOffset, geomCenter.z - hRadius),
+            glm::vec3(geomCenter.x + hRadius, geomCenter.y+vOffset, geomCenter.z)  
         };
 
         std::shared_ptr<Curve> bspline = std::make_shared<BSpline>(bsplinePoints, 3);
@@ -153,7 +162,7 @@ namespace viz
 
         CamPath camPath;
         camPath.position = bspline;
-        camPath.lookAtPoint = glm::vec3(0.0f, -349.607f, 0.0f);
+        camPath.lookAtPoint = geomCenter;
         camPath.timeDuration = 60.0f;
         camPath.useWorldUp = true;
 

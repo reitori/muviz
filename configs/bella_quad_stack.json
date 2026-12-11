@@ -1,0 +1,81 @@
+{
+    "viz_config": {
+        "frame_time": 1000
+    },
+    "global_source_config": {
+        "path": "/home/jsmith/corryvreckan/quadcosmics/geometry/longrun_uncalibrated-cat",
+        "corryvreckan_geometry_file": "/home/jsmith/corryvreckan/quadcosmics/geometry/prealign-cat-better/cat4.geo",
+         "corryvreckan_lib_folder": [
+            "/home/jsmith/corryvreckan/build/src/modules/EventLoaderYarr",
+            "/home/jsmith/corryvreckan/build/src/modules/ClusteringSpatial",
+            "/home/jsmith/corryvreckan/build/src/modules/Tracking4D",
+            "/home/jsmith/corryvreckan/build/src/modules/TextWriter"
+        ],
+        "auto": true,
+        "type": "YarrBinaryFile",
+        "fps": 100,
+        "block_timeout": 2000,
+        "trigger_multiplier": 32,
+        "event_handle_state": "TRACKS",
+        "max_events_per_block": 1,
+        "orientation_mode": "ZYX"
+    },
+    "sources": [
+        {
+            "name": "PortCc",
+            "position": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "angle": [
+                0.0,
+                30.0,
+                0.0
+            ],
+            "rowcol": [
+                768,
+                800
+            ],
+            "size": [38.4, 40, 0.1]
+
+        },
+        {
+            "name": "PortBb",
+            "position": [
+                -0.34452,
+                0.511411,
+                41.28
+            ],
+            "angle": [
+                0.392877,
+                29.4132,
+                0.0639421
+            ],
+            "rowcol": [
+                768,
+                800
+            ],
+            "size": [38.4, 40, 0.1]
+        },
+        {
+            "name": "PortAa",
+            "position": [
+                -0.584193,
+                -0.169831,
+                82.94
+            ],
+            "angle": [
+                0.538007,
+                28.9256,
+                0.0410238
+            ],
+            "rowcol": [
+                768,
+                800
+            ],
+            "size": [38.4, 40, 0.1]
+      
+        }
+    ]
+}

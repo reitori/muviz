@@ -178,6 +178,7 @@ namespace viz
 
     void ManagerWindow::onRender(){
         //ImGui::ColorPicker4("Change Screen", color);
+        ImGui::ColorEdit4("Background Color", color);
         if(ImGui::Button("Start")){
             startCLI = true;
         }else{

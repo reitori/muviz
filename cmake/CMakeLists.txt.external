@@ -96,6 +96,9 @@ function(ADD_EXTERNAL_DEPS )
         string(REPLACE "CMAKE_SOURCE_DIR" "PROJECT_SOURCE_DIR" CORRYVRECKAN_OBJECTS_CMAKE "${CORRYVRECKAN_OBJECTS_CMAKE}")
         file(WRITE ${corryvreckan_SOURCE_DIR}/src/objects/CMakeLists.txt "${CORRYVRECKAN_OBJECTS_CMAKE}")
 
+         # OnlineMonitor requires ROOT Eve/Gl GUI components not needed here
+        file(WRITE ${corryvreckan_SOURCE_DIR}/src/modules/OnlineMonitor/CMakeLists.txt "")
+        
         add_subdirectory(${corryvreckan_SOURCE_DIR} ${corryvreckan_BINARY_DIR})
     endif()
 

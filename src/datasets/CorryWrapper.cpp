@@ -72,13 +72,20 @@ namespace viz{
         std::string userCorryLibPath;
         if(config.contains("corryvreckan_lib_folder")){
             if(config["corryvreckan_lib_folder"].is_string()){
-                userCorryLibPath = config["corryvreckan_lib_folder"];
+                    userCorryLibPath = "\"" + (std::string)config["corryvreckan_lib_folder"] + "\"";
+                }else if(config["corryvreckan_lib_folder"].is_array()){
+                    for(const auto& p : config["corryvreckan_lib_folder"]){
+                        if(!userCorryLibPath.empty()) userCorryLibPath += ", ";
+                        userCorryLibPath += "\"" + (std::string)p + "\"";
+                    }
+                }else{
+                    logger->error("Please provide a valid path to corryvreckan libraries");
+                }
             }else{
-                logger->error("Please provide a valid path to corryvreckan libraries");
+                logger->error("corryvreckan_lib_path parameter is not set.");
             }
-        }else{
-            logger->error("corryvreckan_lib_path parameter is not set.");
-        }
+
+
 
         //Set folder path for intermediary Corryvreckan input data and output data
         std::filesystem::path executableDirectory = viz::getExecutableDir();
@@ -132,7 +139,7 @@ namespace viz{
         corryMainFile << "[Corryvreckan]\n"
                       << "detectors_file = \"" << corryGeometryFileName << "\" \n"
                       << "output_directory = \"" << internalsPath.string() << "\" \n"
-                      << "library_directories = \"" << userCorryLibPath << "\"\n"
+                      << "library_directories = " << userCorryLibPath << "\n"
                       << "histogram_file = \"\"\n" 
                       << "log_level = \"ERROR\"\n\n";
  
@@ -223,7 +230,8 @@ namespace viz{
             corryMainFile << "[EventLoaderYarr]\n"
                           << "input_directory = \"" << internalsPath.string() << "\"\n\n"
                           << "[ClusteringSpatial]\n\n"
-                          << "[Tracking4D]\n\n"
+                          << "[Tracking4D]\n"
+                          << "min_hits_on_track = " << (int)totalFEs << "\n\n"   
                           << "[TextWriter]\n"
                           <<  "file_name = \"corry_data.txt\"";
         }
